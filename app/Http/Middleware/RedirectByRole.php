@@ -15,15 +15,14 @@ class RedirectByRole
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! auth()->check()) {
-            return $next($request);
+        if (
+            auth()->check() &&
+            $request->routeIs('dashboard') &&
+            auth()->user()->hasRole('Admin')
+        ) {
+            return redirect()->route('admin.dashboard');
         }
 
-        if ($request->is('dashboard')) {
-            if (auth()->user()->hasRole('Admin')) {
-                return redirect()->route('admin.dashboard');
-            }
-        }
         return $next($request);
     }
 }
