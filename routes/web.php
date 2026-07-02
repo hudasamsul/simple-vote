@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
+use App\Http\Controllers\Admin\ElectionController;
 
 
 Route::get('/', function () {
@@ -27,6 +28,11 @@ Route::middleware(['auth', 'role:Admin'])
     ->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])
             ->name('dashboard');
+        Route::patch(
+            'elections/{election}/activate',
+            [ElectionController::class, 'activate']
+        )->name('elections.activate');
+        Route::resource('elections', ElectionController::class);
     });
 
 Route::middleware(['auth', 'redirect.role:Voter'])
